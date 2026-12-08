@@ -262,6 +262,13 @@ form{display:grid;grid-template-columns:1fr auto;gap:10px}
   .ad-slot{padding:6px 0;border-left:0;border-right:0}
 }
 
+.top-tag{white-space:nowrap}
+@media (max-width:1100px){.nav-row,.main-nav{justify-content:center}}
+@media (max-width:560px){.top-tag{white-space:normal;text-align:center;letter-spacing:.1em}}
+.ad-row{display:flex;gap:12px;justify-content:center;align-items:flex-start}
+@media (max-width:1100px){.ad-row .ad-area:nth-child(3){display:none}}
+@media (max-width:760px){.ad-row .ad-area:nth-child(2){display:none}}
+
 /* SECTIONS */
 section.block{padding:52px 0 8px}
 .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--neon);font-weight:700;margin:0 0 8px}
@@ -362,7 +369,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     <div class="nav-row">
     <nav class="main-nav" aria-label="Navegação principal">
       <a href="#baixar">⬇ Baixar vídeo</a>
-      <a href="#como-usar">Como usar</a>
       <a href="#porque-usar">Por que usar</a>
       <a href="#blog">Blog</a>
       <a href="#faq">Perguntas frequentes</a>
@@ -443,7 +449,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <!-- ADSTERRA — ABAIXO DOS BOTÕES DE DOWNLOAD (320×50, key 0d5e8589fef5e474977a892c54985f1a) -->
       <div class="ad-slot ad-download" id="adsterra-download" aria-label="Publicidade">
         <span class="ad-label">Publicidade</span>
-        <div class="ad-area" id="ad-container-download" data-ad-key="0d5e8589fef5e474977a892c54985f1a" data-ad-width="320" data-ad-height="50"></div>
+        <div class="ad-row">
+      <div class="ad-area" id="ad-container-download" data-ad-key="0d5e8589fef5e474977a892c54985f1a" data-ad-width="320" data-ad-height="50"></div>
+      <div class="ad-area" id="ad-container-download2" data-ad-key="0d5e8589fef5e474977a892c54985f1a" data-ad-width="320" data-ad-height="50"></div>
+      <div class="ad-area" id="ad-container-download3" data-ad-key="0d5e8589fef5e474977a892c54985f1a" data-ad-width="320" data-ad-height="50"></div>
+    </div>
       </div>
     </div>
   </div>
@@ -634,7 +644,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   <!-- ADSTERRA — ANTES DO RODAPÉ (300×250, key 8bd7ab56d4b8c94f266e4b18a07b0af9) -->
   <div class="ad-slot ad-bottom" id="adsterra-rodape" aria-label="Publicidade">
     <span class="ad-label">Publicidade</span>
-    <div class="ad-area" id="ad-container-rodape" data-ad-key="8bd7ab56d4b8c94f266e4b18a07b0af9" data-ad-width="300" data-ad-height="250"></div>
+    <div class="ad-row">
+      <div class="ad-area" id="ad-container-rodape" data-ad-key="8bd7ab56d4b8c94f266e4b18a07b0af9" data-ad-width="300" data-ad-height="250"></div>
+      <div class="ad-area" id="ad-container-rodape2" data-ad-key="8bd7ab56d4b8c94f266e4b18a07b0af9" data-ad-width="300" data-ad-height="250"></div>
+      <div class="ad-area" id="ad-container-rodape3" data-ad-key="8bd7ab56d4b8c94f266e4b18a07b0af9" data-ad-width="300" data-ad-height="250"></div>
+    </div>
   </div>
 </div>
 
@@ -826,11 +840,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   // a do primeiro (728x90) antes de ele renderizar, e o topo ficava como uma caixa
   // vazia de "Publicidade". Isolados, cada um tem seu próprio atOptions, carrega
   // em paralelo, sem espera por requestIdleCallback/load, e um nunca quebra o outro.
-  var ads=[
-    {container:'ad-container-topo',key:'0ecc01c15f7710c23096bfd416b14c9d',width:728,height:90},
-    {container:'ad-container-download',key:'0d5e8589fef5e474977a892c54985f1a',width:320,height:50},
-    {container:'ad-container-rodape',key:'8bd7ab56d4b8c94f266e4b18a07b0af9',width:300,height:250}
-  ];
+  var vw=window.innerWidth, n=vw>1100?3:(vw>760?2:1), ads=[];
+  function add(p,key,w,h,max){for(var k=0;k<max;k++)ads.push({container:'ad-container-'+p+(k?k+1:''),key:key,width:w,height:h});}
+  if(vw>760)add('topo','0ecc01c15f7710c23096bfd416b14c9d',728,90,1);
+  add('download','0d5e8589fef5e474977a892c54985f1a',320,50,n);
+  add('rodape','8bd7ab56d4b8c94f266e4b18a07b0af9',300,250,n);
   ads.forEach(function(ad){
     var box=document.getElementById(ad.container);
     if(!box)return;
