@@ -1,4 +1,5 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
@@ -34,29 +35,24 @@
         {
           "key": "Content-Type",
           "value": "application/xml; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/robots.txt",
-      "headers": [
+        },
         {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
         }
       ]
     }
   ],
   "redirects": [
     {
-      "source": "/(.*)",
+      "source": "/:path*",
       "has": [
         {
           "type": "host",
           "value": "www.fastsave.website"
         }
       ],
-      "destination": "https://fastsave.website/$1",
+      "destination": "https://fastsave.website/:path*",
       "permanent": true
     }
   ]
